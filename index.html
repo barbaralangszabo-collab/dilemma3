@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ethical dilemma: Would you lie? — Vocabulary + Practice</title>
+  <style>
+    body{margin:0;font-family:system-ui,Arial,sans-serif;background:#f4f7fb;color:#1f2a44}
+    .wrap{max-width:980px;margin:0 auto;padding:16px}
+    h1{font-size:20px;margin:0 0 8px}
+    p{color:#4a5b7c;margin:0 0 14px;line-height:1.35}
+    .grid{display:grid;gap:14px;grid-template-columns:1fr}
+    @media (min-width: 920px){ .grid{grid-template-columns: 1.05fr 0.95fr;} }
+
+    .card{background:#fff;border:1px solid #dbe3f0;border-radius:16px;padding:16px;box-shadow:0 4px 12px rgba(0,0,0,.06)}
+    .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    button,input,select{
+      border-radius:14px;border:1px solid #cfd9ee;background:#f8faff;color:#1f2a44;
+      padding:10px 12px;font-weight:700
+    }
+    button{cursor:pointer}
+    button.primary{background:#e8efff;border-color:#a9bfff;color:#1e3a8a}
+    .pill{display:inline-block;color:#4a5b7c;font-size:13px}
+    .big{font-size:34px;font-weight:900;text-align:center;color:#243a8f}
+    .mean{margin-top:10px;text-align:center;color:#3e4f7a;font-size:16px}
+    .hint{margin-top:10px;text-align:center;color:#6a7aa1;font-size:12px}
+    .ok{color:#1a7f37;font-weight:900}
+    .bad{color:#b42318;font-weight:900}
+
+    .list{display:grid;gap:8px;margin-top:10px}
+    .item{padding:10px 12px;border-radius:14px;border:1px solid #e1e7f5;background:#fff}
+    .item b{color:#1f2a44}
+    .item span{color:#4a5b7c}
+    .sectionTitle{font-weight:900;margin:0 0 8px}
+    .divider{height:1px;background:#e6edf9;margin:14px 0}
+
+    .qbox{border:1px solid #e1e7f5;background:#fbfcff;border-radius:14px;padding:12px}
+    .qprompt{font-weight:900;margin-bottom:8px}
+    .small{color:#4a5b7c;font-size:13px}
+
+    .choices{display:grid;gap:8px;margin-top:8px}
+    .choiceBtn{width:100%;text-align:left}
+
+    .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .chip{padding:8px 10px;border-radius:999px;border:1px solid #dbe3f0;background:#fff;font-weight:800}
+
+    .gap{display:inline-block;min-width:160px;padding:2px 6px;border-bottom:2px solid #a9bfff}
+
+    .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+    .tab{border-radius:999px}
+    .tab.active{background:#e8efff;border-color:#a9bfff;color:#1e3a8a}
+    .tiny{font-size:12px;color:#6a7aa1}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Ethical dilemma: Would you lie? — Vocabulary + Practice</h1>
+    <p>
+      Level: <b>pre-intermediate → intermediate</b>. Story: you want a date to go well, but your friend is always late.
+      <span class="tiny">(Use subtitles if possible.)</span>
+    </p>
+
+    <div class="grid">
+      <!-- LEFT: Flashcards + activities -->
+      <section class="card">
+        <div class="row" style="justify-content:space-between;">
+          <div class="row">
+            <span class="pill" id="modePill">Flashcards</span>
+            <span class="pill">•</span>
+            <span class="pill" id="countPill">1 / 16</span>
+          </div>
+          <div class="row">
+            <button id="shuffleBtn" class="primary" title="Shuffle">Shuffle</button>
+            <button id="resetBtn" title="Reset">Reset</button>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active" id="tabFlash">Flashcards</button>
+          <button class="tab" id="tabMCQ">Quiz (MCQ)</button>
+          <button class="tab" id="tabMatch">Matching</button>
+          <button class="tab" id="tabGap">Gap-fill</button>
+        </div>
+
+        <!-- Flash -->
+        <div id="flashArea" style="margin-top:12px;">
+          <div class="card" id="flashCard" style="cursor:pointer;background:radial-gradient(1200px 260px at 50% 0%, rgba(122,167,255,.18), transparent 60%), #fff;">
+            <div class="big" id="flashWord">acquaintance</div>
+            <div class="mean" id="flashMean" style="display:none;">a person you know a little (not a close friend)</div>
+            <div class="hint">Click to flip</div>
+          </div>
+
+          <div class="row" style="margin-top:12px;">
+            <button id="backBtn">Back</button>
+            <button id="flipBtn" class="primary">Flip</button>
+            <button id="nextBtn">Next</button>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="row">
+            <div style="flex:1;min-width:240px;">
+              <label class="pill" for="search">Search</label>
+              <input id="search" placeholder="Type: punctuality, lie, justifiable..." />
+            </div>
+            <div style="flex:1;min-width:240px;">
+              <label class="pill" for="jump">Jump to</label>
+              <select id="jump"></select>
+            </div>
+          </div>
+
+          <div class="list" id="vocabList"></div>
+        </div>
+
+        <!-- MCQ -->
+        <div id="mcqArea" style="display:none;margin-top:12px;">
+          <div class="qbox">
+            <div class="small" id="mcqScore">Score: 0 / 0</div>
+            <div class="qprompt" id="mcqPrompt">Meaning: a person you know a little (not a close friend)</div>
+            <div class="choices" id="mcqChoices"></div>
+            <div class="pill" id="mcqFeedback" style="margin-top:8px;"></div>
+            <div class="row" style="margin-top:10px;">
+              <button id="mcqNext" class="primary">Next question</button>
+              <button id="mcqReveal">Reveal</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Matching -->
+        <div id="matchArea" style="display:none;margin-top:12px;">
+          <div class="qbox">
+            <div class="qprompt">Match the word to the meaning</div>
+            <div class="small">Step 1: click a <b>word</b>. Step 2: click its <b>meaning</b>.</div>
+
+            <div class="divider"></div>
+
+            <div class="row" style="align-items:flex-start;">
+              <div style="flex:1;min-width:240px;">
+                <div class="small"><b>Words</b></div>
+                <div class="list" id="matchWords"></div>
+              </div>
+              <div style="flex:1;min-width:240px;">
+                <div class="small"><b>Meanings</b></div>
+                <div class="list" id="matchMeans"></div>
+              </div>
+            </div>
+
+            <div class="pill" id="matchFeedback" style="margin-top:10px;"></div>
+            <div class="row" style="margin-top:10px;">
+              <button id="matchNew" class="primary">New matching set</button>
+              <button id="matchReset">Clear</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gap fill -->
+        <div id="gapArea" style="display:none;margin-top:12px;">
+          <div class="qbox">
+            <div class="qprompt">Gap-fill (use the word bank)</div>
+            <div class="small">Click a word in the bank to put it in the gap.</div>
+
+            <div class="divider"></div>
+
+            <div id="gapSentence" style="font-weight:900;line-height:1.5;"></div>
+            <div class="chips" id="gapBank"></div>
+
+            <div class="pill" id="gapFeedback" style="margin-top:10px;"></div>
+            <div class="row" style="margin-top:10px;">
+              <button id="gapCheck" class="primary">Check</button>
+              <button id="gapNew">New sentence</button>
+              <button id="gapClear">Clear</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: prompts -->
+      <aside class="card">
+        <div class="sectionTitle">Key words (from the video)</div>
+        <p class="small" style="margin:0 0 10px;">
+          Focus: lateness, lying, respect, and “Is lying ever justifiable?”
+        </p>
+
+        <div class="sectionTitle">Discussion prompts (B1-friendly)</div>
+        <div class="item"><b>1)</b> Would you lie about the time? Why/why not?</div>
+        <div class="item"><b>2)</b> Is it disrespectful to “help” someone with a lie?</div>
+        <div class="item"><b>3)</b> What is worse: being late or lying?</div>
+        <div class="item"><b>4)</b> If your lie makes people happier, is it okay?</div>
+
+        <div class="divider"></div>
+
+        <div class="sectionTitle">Speaking frames</div>
+        <div class="item"><span class="small">• In my opinion, … because …</span></div>
+        <div class="item"><span class="small">• I agree/disagree because …</span></div>
+        <div class="item"><span class="small">• The consequence is …</span></div>
+        <div class="item"><span class="small">• It’s respectful/disrespectful to …</span></div>
+      </aside>
+    </div>
+  </div>
+
+<script>
+  // Key vocabulary from "Ethical dilemma: Would you lie?"
+  // (Teach 8–10 for pre-intermediate; all 16 for intermediate.)
+  const BASE_VOCAB = [
+    { w:"acquaintance", m:"a person you know a little (not a close friend)" },
+    { w:"reservation",  m:"a booking (for a table / place)" },
+    { w:"unsettling",   m:"worrying; making you feel uncomfortable" },
+    { w:"punctuality",  m:"being on time" },
+    { w:"oppressive",   m:"too controlling; unfairly strict" },
+    { w:"relic",        m:"something old from the past" },
+    { w:"chronic",      m:"happening often; for a long time" },
+    { w:"take root",    m:"start and become strong (e.g., a relationship)" },
+    { w:"pave the way", m:"make something easier to happen" },
+    { w:"outcome",      m:"the final result" },
+    { w:"involved",     m:"included; part of the situation" },
+    { w:"justifiable",  m:"acceptable; you can give a good reason" },
+    { w:"respect",      m:"treat someone as important" },
+    { w:"disrespectful",m:"not showing respect; rude" },
+    { w:"interfere",    m:"get involved and change someone’s choice" },
+    { w:"lie",          m:"say something that is not true" }
+  ];
+
+  // --- State ---
+  let deck = [...BASE_VOCAB];
+  let idx = 0;
+  let flipped = false;
+
+  // MCQ state
+  let mcqAsked = 0, mcqCorrect = 0;
+  let mcqAnswer = null;
+
+  // Matching state
+  let selectedWordId = null;
+  let matchPairs = [];
+  let matchSolved = new Set();
+
+  // Gap state
+  let gapItem = null;
+  let gapChoice = "";
+
+  // --- Elements ---
+  const tabFlash = document.getElementById("tabFlash");
+  const tabMCQ   = document.getElementById("tabMCQ");
+  const tabMatch = document.getElementById("tabMatch");
+  const tabGap   = document.getElementById("tabGap");
+
+  const flashArea = document.getElementById("flashArea");
+  const mcqArea   = document.getElementById("mcqArea");
+  const matchArea = document.getElementById("matchArea");
+  const gapArea   = document.getElementById("gapArea");
+
+  const modePill = document.getElementById("modePill");
+  const countPill = document.getElementById("countPill");
+
+  const flashCard = document.getElementById("flashCard");
+  const flashWord = document.getElementById("flashWord");
+  const flashMean = document.getElementById("flashMean");
+
+  const backBtn = document.getElementById("backBtn");
+  const nextBtn = document.getElementById("nextBtn");
+  const flipBtn = document.getElementById("flipBtn");
+
+  const shuffleBtn = document.getElementById("shuffleBtn");
+  const resetBtn = document.getElementById("resetBtn");
+
+  const search = document.getElementById("search");
+  const jump = document.getElementById("jump");
+  const vocabList = document.getElementById("vocabList");
+
+  const mcqScore = document.getElementById("mcqScore");
+  const mcqPrompt = document.getElementById("mcqPrompt");
+  const mcqChoices = document.getElementById("mcqChoices");
+  const mcqFeedback = document.getElementById("mcqFeedback");
+  const mcqNext = document.getElementById("mcqNext");
+  const mcqReveal = document.getElementById("mcqReveal");
+
+  const matchWords = document.getElementById("matchWords");
+  const matchMeans = document.getElementById("matchMeans");
+  const matchFeedback = document.getElementById("matchFeedback");
+  const matchNew = document.getElementById("matchNew");
+  const matchReset = document.getElementById("matchReset");
+
+  const gapSentence = document.getElementById("gapSentence");
+  const gapBank = document.getElementById("gapBank");
+  const gapFeedback = document.getElementById("gapFeedback");
+  const gapCheck = document.getElementById("gapCheck");
+  const gapNew = document.getElementById("gapNew");
+  const gapClear = document.getElementById("gapClear");
+
+  // --- Helpers ---
+  function shuffle(arr){
+    const a = [...arr];
+    for(let i=a.length-1;i>0;i--){
+      const j = Math.floor(Math.random()*(i+1));
+      [a[i],a[j]] = [a[j],a[i]];
+    }
+    return a;
+  }
+  function norm(s){ return s.trim().toLowerCase(); }
+
+  function setTab(active){
+    for (const t of [tabFlash, tabMCQ, tabMatch, tabGap]) t.classList.remove("active");
+    active.classList.add("active");
+
+    flashArea.style.display = (active === tabFlash) ? "block" : "none";
+    mcqArea.style.display   = (active === tabMCQ)   ? "block" : "none";
+    matchArea.style.display = (active === tabMatch) ? "block" : "none";
+    gapArea.style.display   = (active === tabGap)   ? "block" : "none";
+
+    modePill.textContent =
+      active === tabFlash ? "Flashcards" :
+      active === tabMCQ   ? "Quiz (MCQ)" :
+      active === tabMatch ? "Matching" : "Gap-fill";
+  }
+
+  // --- Flashcards ---
+  function renderJump(){
+    jump.innerHTML = deck.map((x,i)=>`<option value="${i}">${i+1}. ${x.w}</option>`).join("");
+    jump.value = String(idx);
+  }
+  function renderList(filter=""){
+    const t = norm(filter);
+    const items = deck.filter(x => !t || norm(x.w).includes(t) || norm(x.m).includes(t));
+    vocabList.innerHTML = items.map(x => `<div class="item"><b>${x.w}</b> — <span>${x.m}</span></div>`).join("")
+      || `<div class="item"><span>No matches.</span></div>`;
+  }
+  function renderFlash(){
+    const item = deck[idx];
+    flashWord.textContent = item.w;
+    flashMean.textContent = item.m;
+    flashMean.style.display = flipped ? "block" : "none";
+    flashWord.style.display = flipped ? "none" : "block";
+    countPill.textContent = `${idx+1} / ${deck.length}`;
+    jump.value = String(idx);
+  }
+  function go(n){
+    idx = (n + deck.length) % deck.length;
+    flipped = false;
+    renderFlash();
+  }
+
+  // --- MCQ ---
+  function makeMCQ(){
+    mcqFeedback.textContent = "";
+    mcqFeedback.className = "pill";
+    const correctItem = deck[Math.floor(Math.random()*deck.length)];
+    mcqAnswer = correctItem;
+
+    const options = shuffle([
+      correctItem,
+      ...shuffle(deck.filter(x => x !== correctItem)).slice(0,3)
+    ]);
+
+    mcqPrompt.textContent = "Meaning: " + correctItem.m;
+    mcqChoices.innerHTML = options.map(x => {
+      const safe = x.w.replace(/"/g,'&quot;');
+      return `<button class="choiceBtn" data-word="${safe}">${x.w}</button>`;
+    }).join("");
+
+    mcqScore.textContent = `Score: ${mcqCorrect} / ${mcqAsked}`;
+  }
+
+  function handleMCQClick(word){
+    if(!mcqAnswer) return;
+    mcqAsked += 1;
+    const ok = norm(word) === norm(mcqAnswer.w);
+    if(ok){
+      mcqCorrect += 1;
+      mcqFeedback.textContent = "✅ Correct: " + mcqAnswer.w;
+      mcqFeedback.className = "pill ok";
+    } else {
+      mcqFeedback.textContent = "❌ Correct answer: " + mcqAnswer.w;
+      mcqFeedback.className = "pill bad";
+    }
+    mcqScore.textContent = `Score: ${mcqCorrect} / ${mcqAsked}`;
+  }
+
+  // --- Matching ---
+  function newMatching(){
+    matchSolved = new Set();
+    selectedWordId = null;
+    matchFeedback.textContent = "";
+    matchPairs = shuffle(deck).slice(0,6).map((x,i)=>({id:i, ...x}));
+
+    const words = shuffle(matchPairs);
+    const means = shuffle(matchPairs);
+
+    matchWords.innerHTML = words.map(x =>
+      `<button class="item" data-type="w" data-id="${x.id}" style="text-align:left;cursor:pointer;"><b>${x.w}</b></button>`
+    ).join("");
+
+    matchMeans.innerHTML = means.map(x =>
+      `<button class="item" data-type="m" data-id="${x.id}" style="text-align:left;cursor:pointer;"><span>${x.m}</span></button>`
+    ).join("");
+  }
+
+  function markSolved(id){
+    matchSolved.add(String(id));
+    for(const btn of [...matchWords.querySelectorAll('button'), ...matchMeans.querySelectorAll('button')]){
+      if(btn.dataset.id === String(id)){
+        btn.disabled = true;
+        btn.style.opacity = "0.55";
+      }
+    }
+    selectedWordId = null;
+
+    if(matchSolved.size === matchPairs.length){
+      matchFeedback.textContent = "✅ Great! All matched.";
+      matchFeedback.className = "pill ok";
+    }
+  }
+
+  function onMatchClick(type, id){
+    if(matchSolved.has(String(id))) return;
+
+    if(type === "w"){
+      selectedWordId = String(id);
+      matchFeedback.textContent = "Now click the matching meaning.";
+      matchFeedback.className = "pill";
+      return;
+    }
+    if(selectedWordId === null){
+      matchFeedback.textContent = "First click a word.";
+      matchFeedback.className = "pill";
+      return;
+    }
+    if(String(id) === selectedWordId){
+      matchFeedback.textContent = "✅ Correct match!";
+      matchFeedback.className = "pill ok";
+      markSolved(id);
+    } else {
+      matchFeedback.textContent = "❌ Not a match. Try again.";
+      matchFeedback.className = "pill bad";
+    }
+  }
+
+  // --- Gap fill ---
+  const GAP_TEMPLATES = [
+    { s: "You made a dinner ________ for Friday night.", a:"reservation",
+      bank:["reservation","relic","outcome","acquaintance"] },
+    { s: "Carey is ________ late, not just sometimes.", a:"chronic",
+      bank:["chronic","oppressive","involved","unsettling"] },
+    { s: "You want the relationship to ________ and become strong.", a:"take root",
+      bank:["take root","interfere","justifiable","punctuality"] },
+    { s: "You think lying could create a better ________ for everyone.", a:"outcome",
+      bank:["outcome","relic","punctuality","disrespectful"] },
+    { s: "Some people say it is ________ to lie to control someone’s choice.", a:"disrespectful",
+      bank:["disrespectful","unsettling","acquaintance","reservation"] },
+    { s: "Being on time is called ________.", a:"punctuality",
+      bank:["punctuality","oppressive","chronic","interfere"] }
+  ];
+
+  function newGap(){
+    gapFeedback.textContent = "";
+    gapFeedback.className = "pill";
+    gapChoice = "";
+    gapItem = GAP_TEMPLATES[Math.floor(Math.random()*GAP_TEMPLATES.length)];
+
+    const withBlank = gapItem.s.replace("________", `<span class="gap" id="gapBlank"></span>`);
+    gapSentence.innerHTML = withBlank;
+
+    gapBank.innerHTML = shuffle(gapItem.bank).map(w =>
+      `<button class="chip" data-w="${w}">${w}</button>`
+    ).join("");
+  }
+
+  function setGapChoice(word){
+    gapChoice = word;
+    const blank = document.getElementById("gapBlank");
+    if(blank) blank.textContent = word;
+  }
+
+  function checkGap(){
+    if(!gapItem) return;
+    if(!gapChoice){
+      gapFeedback.textContent = "Choose a word from the bank.";
+      gapFeedback.className = "pill bad";
+      return;
+    }
+    const ok = norm(gapChoice) === norm(gapItem.a);
+    if(ok){
+      gapFeedback.textContent = "✅ Correct!";
+      gapFeedback.className = "pill ok";
+    } else {
+      gapFeedback.textContent = "❌ Correct answer: " + gapItem.a;
+      gapFeedback.className = "pill bad";
+    }
+  }
+
+  function clearGap(){
+    gapChoice = "";
+    const blank = document.getElementById("gapBlank");
+    if(blank) blank.textContent = "";
+    gapFeedback.textContent = "";
+    gapFeedback.className = "pill";
+  }
+
+  // --- Events ---
+  tabFlash.addEventListener("click", ()=>setTab(tabFlash));
+  tabMCQ.addEventListener("click", ()=>{ setTab(tabMCQ); makeMCQ(); });
+  tabMatch.addEventListener("click", ()=>{ setTab(tabMatch); newMatching(); });
+  tabGap.addEventListener("click", ()=>{ setTab(tabGap); newGap(); });
+
+  flashCard.addEventListener("click", ()=>{ flipped = !flipped; renderFlash(); });
+  flipBtn.addEventListener("click", ()=>{ flipped = !flipped; renderFlash(); });
+  nextBtn.addEventListener("click", ()=>go(idx+1));
+  backBtn.addEventListener("click", ()=>go(idx-1));
+
+  shuffleBtn.addEventListener("click", ()=>{
+    deck = shuffle(deck);
+    idx = 0; flipped = false;
+    renderJump(); renderFlash(); renderList(search.value);
+  });
+
+  resetBtn.addEventListener("click", ()=>{
+    deck = [...BASE_VOCAB];
+    idx = 0; flipped = false;
+    mcqAsked = 0; mcqCorrect = 0;
+    renderJump(); renderFlash(); renderList("");
+    search.value = "";
+    if(mcqArea.style.display !== "none") makeMCQ();
+    if(matchArea.style.display !== "none") newMatching();
+    if(gapArea.style.display !== "none") newGap();
+  });
+
+  search.addEventListener("input", (e)=>renderList(e.target.value));
+  jump.addEventListener("change", (e)=>{ idx = Number(e.target.value); flipped=false; renderFlash(); });
+
+  mcqChoices.addEventListener("click", (e)=>{
+    const btn = e.target.closest("button");
+    if(!btn) return;
+    handleMCQClick(btn.dataset.word);
+  });
+  mcqNext.addEventListener("click", ()=>makeMCQ());
+  mcqReveal.addEventListener("click", ()=>{
+    if(!mcqAnswer) return;
+    mcqFeedback.textContent = "Answer: " + mcqAnswer.w;
+    mcqFeedback.className = "pill";
+  });
+
+  matchWords.addEventListener("click", (e)=>{
+    const btn = e.target.closest("button");
+    if(!btn) return;
+    onMatchClick("w", btn.dataset.id);
+  });
+  matchMeans.addEventListener("click", (e)=>{
+    const btn = e.target.closest("button");
+    if(!btn) return;
+    onMatchClick("m", btn.dataset.id);
+  });
+  matchNew.addEventListener("click", ()=>newMatching());
+  matchReset.addEventListener("click", ()=>newMatching());
+
+  gapBank.addEventListener("click", (e)=>{
+    const btn = e.target.closest("button");
+    if(!btn) return;
+    setGapChoice(btn.dataset.w);
+  });
+  gapCheck.addEventListener("click", ()=>checkGap());
+  gapNew.addEventListener("click", ()=>newGap());
+  gapClear.addEventListener("click", ()=>clearGap());
+
+  // --- Init ---
+  renderJump();
+  renderFlash();
+  renderList("");
+  setTab(tabFlash);
+</script>
+</body>
+</html>
